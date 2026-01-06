@@ -1,0 +1,130 @@
+#include<iostream>
+#include<vector>
+
+using namespace std;
+
+struct Carrera{
+	string placa;
+	string propietario;
+	int puntos;
+};
+
+void registarDatos(vector<Carrera>& motos){
+	Carrera competidor;
+	
+	for(int i=0; i<3; i++){
+		cout<<"Competidor "<<i+1<<endl;
+		cout<<"Placa: ";
+		cin>>competidor.placa;
+		cout<<"Propiuetario: ";
+		cin>>competidor.propietario;
+		cout<<"Puntos: ";
+		cin>>competidor.puntos;
+		
+		motos.push_back(competidor);
+	}
+	cout<<"Competidor registrado exitosamente "<<endl;
+	
+}
+
+void mostarDatos(vector<Carrera>& motos){
+	
+	cout<<"\nCOMPETIDORES INGRESADOS"<<endl;
+	
+	for(int i=0; i<3; i++){
+		cout<<"Placa: "<<motos[i].placa<<endl;
+		cout<<"Propietario: "<<motos[i].propietario<<endl;
+		cout<<"Puntos: "<<motos[i].puntos<<endl;
+		cout<<endl;
+	}
+}
+
+void calculos(vector<Carrera>& motos){
+	cout<<"\nPuntos"<<endl;
+	int suma = 0;
+	int mayor = motos[0].puntos;
+	int menor = motos[0].puntos;
+	
+	for(int i=0;i<3;i++){
+		suma += motos[i].puntos;
+		
+		if(motos[i].puntos > mayor){
+			mayor = motos[i].puntos;
+		}
+		
+		if(motos[i].puntos < menor){
+			menor = motos[i].puntos;
+		}	
+	}
+	
+	cout<<"Total de puntos: "<<suma<<endl;
+	cout<<"Maximo de puntos: "<<mayor<<endl;
+	cout<<"Minimo de puntos: "<<menor<<endl;
+	cout<<endl;
+	
+}
+
+void buscarCompetidor(vector<Carrera>& motos){
+	string codigoBuscar;
+	
+	cout<<"Ingrese la placa del competidor que desea buscar: ";
+	cin>>codigoBuscar;
+	
+	for (int i=0; i<3; i++){
+		if(motos[i].placa == codigoBuscar){
+			cout<<"Placa: "<<motos[i].placa<<endl;
+			cout<<"Propiedtario: "<<motos[i].propietario<<endl;
+			cout<<"Puntos: "<<motos[i].puntos<<endl;
+			return;
+		}
+	}
+	cout<<"Competidor no existe"<<endl;
+}
+
+void actualizarCompetidor(vector<Carrera>& motos){
+	string codigoActu;
+	
+	cout<<"Ingrese la placa del competiddor que desea actualizar: ";
+	cin>>codigoActu;
+	
+	for(int i=0; i<3; i++){
+		if(motos[i].placa == codigoActu){
+			cout<<"Nuevo propiedtario: ";
+			cin>>motos[i].propietario;
+			cout<<"Nuevos puntos: ";
+			cin>>motos[i].puntos;
+			return;
+		}
+	}
+	cout<<"Competidor no existe"<<endl;
+}
+
+void eliminarDatos(vector<Carrera>& motos){
+	string codigoEli;
+	cout<<"Ingrese la placa del competidor que desea eliminar: ";
+	cin>>codigoEli;
+	
+	for(int i=0; i<3; i++){
+		if(motos[i].placa == codigoEli){
+			motos.erase(motos.begin()+i);
+			return;
+			}
+		}
+		
+	cout<<"Competidor no existe "<<endl;
+	}
+
+
+int main(){
+	vector<Carrera> motos;
+
+	registarDatos(motos);
+	mostarDatos(motos);
+	calculos(motos);
+	buscarCompetidor(motos);
+	actualizarCompetidor(motos);
+	eliminarDatos(motos);
+	mostarDatos(motos);
+	
+	return 0;
+}
